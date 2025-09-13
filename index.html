@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design Portfolio - PDF Style</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background: white;
+        color: #2c3e50;
+        line-height: 1.6;
+    }
+
+    .page {
+        width: 8.5in;
+        min-height: 11in;
+        margin: 0 auto;
+        background: white;
+        box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        margin-bottom: 2rem;
+        position: relative;
+    }
+
+    /* Cover Page */
+    .cover-page {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 4rem;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+
+    .cover-title {
+        font-size: 4rem;
+        font-weight: 300;
+        margin-bottom: 1rem;
+        letter-spacing: -2px;
+    }
+
+    .cover-subtitle {
+        font-size: 1.5rem;
+        font-weight: 300;
+        font-style: italic;
+        margin-bottom: 3rem;
+        opacity: 0.9;
+    }
+
+    .designer-name {
+        font-size: 1.2rem;
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+    }
+
+    .contact-info {
+        font-size: 0.9rem;
+        opacity: 0.8;
+    }
+
+    /* Content Pages */
+    .content-page {
+        padding: 3rem;
+    }
+
+    .page-header {
+        text-align: center;
+        margin-bottom: 3rem;
+        border-bottom: 3px solid #8e44ad;
+        padding-bottom: 1rem;
+    }
+
+    .page-title {
+        font-size: 2.5rem;
+        color: #2c3e50;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .page-subtitle {
+        font-size: 1rem;
+        color: #7f8c8d;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .project-section {
+        margin-bottom: 4rem;
+        page-break-inside: avoid;
+    }
+
+    .project-header {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 2rem;
+        margin-bottom: 2rem;
+        align-items: start;
+    }
+
+    .project-image {
+        text-align: center;
+    }
+
+    .project-image img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        border: 1px solid #e1e8ed;
+    }
+
+    .mobile-ui-img {
+        max-width: 200px !important;
+        height: auto;
+    }
+
+    .logo-img {
+        max-width: 180px !important;
+        height: 180px !important;
+        border-radius: 50% !important;
+        object-fit: cover;
+    }
+
+    .presentation-img {
+        max-width: 280px !important;
+        height: auto;
+    }
+
+    .project-details {
+        padding-left: 1rem;
+    }
+
+    .project-category {
+        color: #8e44ad;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 0.5rem;
+    }
+
+    .project-title {
+        font-size: 1.8rem;
+        color: #2c3e50;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        line-height: 1.3;
+    }
+
+    .project-description {
+        color: #34495e;
+        font-size: 0.95rem;
+        line-height: 1.7;
+        margin-bottom: 1.5rem;
+        text-align: justify;
+    }
+
+    .project-specs {
+        background: #f8f9fa;
+        padding: 1rem;
+        border-radius: 8px;
+        border-left: 4px solid #8e44ad;
+    }
+
+    .spec-title {
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 0.5rem;
+        font-size: 0.9rem;
+    }
+
+    .spec-list {
+        list-style: none;
+        padding: 0;
+    }
+
+    .spec-list li {
+        padding: 0.2rem 0;
+        font-size: 0.85rem;
+        color: #5a6c7d;
+    }
+
+    .spec-list li::before {
+        content: "▸ ";
+        color: #8e44ad;
+        font-weight: bold;
+        margin-right: 0.5rem;
+    }
+
+    .tags-section {
+        margin-top: 1.5rem;
+    }
+
+    .tags-title {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .tag {
+        background: #e8f4f8;
+        color: #2c5aa0;
+        padding: 0.3rem 0.8rem;
+        border-radius: 15px;
+        font-size: 0.75rem;
+        font-weight: 500;
+        border: 1px solid #d1e7dd;
+    }
+
+    /* Presentations Grid */
+    .presentations-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+
+    .presentation-card {
+        text-align: center;
+        page-break-inside: avoid;
+    }
+
+    .presentation-card img {
+        width: 100%;
+        max-width: 300px;
+        height: auto;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        margin-bottom: 1rem;
+    }
+
+    .presentation-card h4 {
+        color: #2c3e50;
+        font-size: 1.1rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .presentation-card p {
+        color: #7f8c8d;
+        font-size: 0.85rem;
+        line-height: 1.5;
+    }
+
+    /* Footer */
+    .page-footer {
+        position: absolute;
+        bottom: 1rem;
+        left: 3rem;
+        right: 3rem;
+        text-align: center;
+        font-size: 0.8rem;
+        color: #95a5a6;
+        border-top: 1px solid #ecf0f1;
+        padding-top: 1rem;
+    }
+
+    .page-number {
+        float: right;
+        color: #8e44ad;
+        font-weight: 500;
+    }
+
+    /* Print Styles */
+    @media print {
+        body { 
+            background: white;
+            -webkit-print-color-adjust: exact;
+            color-adjust: exact;
+        }
+        .page {
+            box-shadow: none;
+            margin-bottom: 0;
+            page-break-after: always;
+        }
+        .page:last-child {
+            page-break-after: avoid;
+        }
+    }
+
+    @page {
+        size: letter;
+        margin: 0.5in;
+    }
+</style>
+</head>
+<body>
+    <!-- Cover Page -->
+    <div class="page cover-page">
+        <h1 class="cover-title">PORTFOLIO</h1>
+        <p class="cover-subtitle">Design Collection</p>
+        <div style="margin: 3rem 0;">
+            <div class="designer-name">MAHAK VISHWAKARMA</div>
+            <div class="contact-info">UI/UX Designs • Brand Identity • Presentation Designs</div>
+            <div class="contact-info">mahakjha12@gmail.com</div>
+        </div>
+        <p style="font-size: 0.9rem; opacity: 0.8; max-width: 500px;">A curated showcase of design work spanning mobile interfaces, brand identity, and educational presentations - each crafted with attention to user experience and visual storytelling.</p>
+    </div>
+
+    <!-- Mobile UI Page -->
+    <div class="page content-page">
+        <div class="page-header">
+            <h2 class="page-title">Mobile UI Design</h2>
+            <p class="page-subtitle">User Interface & Experience</p>
+        </div>
+
+        <div class="project-section">
+            <div class="project-header">
+                <div class="project-image">
+                    <img src="Simple Login Page Mobile Prototype.png" alt="Mobile UI Design" class="mobile-ui-img">
+                </div>
+                <div class="project-details">
+                    <div class="project-category">UI/UX Design</div>
+                    <h3 class="project-title">Create New Account Interface</h3>
+                    <p class="project-description">A sleek and intuitive 'Create new account' page designed for a mobile application, showcasing my approach to clean and user-friendly UI design. The interface features a beautiful gradient background, well-spaced form elements, and a modern aesthetic that prioritizes user experience and accessibility.</p>
+                    
+                    <div class="project-specs">
+                        <div class="spec-title">Design Specifications</div>
+                        <ul class="spec-list">
+                            <li>Platform: Mobile Application (iOS/Android)</li>
+                            <li>Screen Type: Account Registration</li>
+                            <li>Design Style: Minimalist with Gradient Background</li>
+                            <li>Color Scheme: Warm gradient tones</li>
+                            <li>Typography: Clean, readable font hierarchy</li>
+                            <li>Form Elements: Input fields, CTA button</li>
+                        </ul>
+                    </div>
+
+                    <div class="tags-section">
+                        <div class="tags-title">Technologies & Skills</div>
+                        <div class="tags">
+                            <span class="tag">Mobile UI</span>
+                            <span class="tag">User Experience</span>
+                            <span class="tag">Form Design</span>
+                            <span class="tag">Responsive Design</span>
+                            <span class="tag">Canva</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-footer">
+            Design Portfolio 2025
+            <span class="page-number">Page 2</span>
+        </div>
+    </div>
+
+    <!-- Logo Design Page -->
+    <div class="page content-page">
+        <div class="page-header">
+            <h2 class="page-title">Brand Identity</h2>
+            <p class="page-subtitle">Logo Design & Visual Identity</p>
+        </div>
+
+        <div class="project-section">
+            <div class="project-header">
+                <div class="project-image">
+                    <img src="Sketchmania-removebg-preview.png" alt="Sketchmania Logo" class="logo-img">
+                </div>
+                <div class="project-details">
+                    <div class="project-category">Brand Identity</div>
+                    <h3 class="project-title">Sketchmania Channel Logo</h3>
+                    <p class="project-description">A vibrant and dynamic logo designed for my YouTube/Instagram sketching channel, perfectly capturing the creative spirit and artistic energy of the brand. The design incorporates a colorful paint palette concept with flowing artistic elements that represent creativity, inspiration, and the joy of artistic expression. The circular format works perfectly for social media profile pictures while maintaining visual impact across all platforms.</p>
+                    
+                    <div class="project-specs">
+                        <div class="spec-title">Brand Guidelines</div>
+                        <ul class="spec-list">
+                            <li>Logo Type: Circular badge design</li>
+                            <li>Color Palette: Rainbow gradient with artistic flow</li>
+                            <li>Typography: Bold, creative lettering</li>
+                            <li>Applications: YouTube, Instagram, social media</li>
+                            <li>Format: Scalable for various sizes</li>
+                            <li>Theme: Art supplies and creativity</li>
+                        </ul>
+                    </div>
+
+                    <div class="tags-section">
+                        <div class="tags-title">Brand Elements</div>
+                        <div class="tags">
+                            <span class="tag">Logo Design</span>
+                            <span class="tag">Brand Identity</span>
+                            <span class="tag">YouTube Branding</span>
+                            <span class="tag">Social Media</span>
+                            <span class="tag">Creative Arts</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-footer">
+            Design Portfolio 2025
+            <span class="page-number">Page 3</span>
+        </div>
+    </div>
+
+    <!-- Presentations Page -->
+    <div class="page content-page">
+        <div class="page-header">
+            <h2 class="page-title">Educational Presentations</h2>
+            <p class="page-subtitle">Academic Design & Visual Communication</p>
+        </div>
+
+        <div class="presentations-grid">
+            <div class="presentation-card">
+                <img src="Non Verbal Communication.png" alt="Non-Verbal Communication Presentation">
+                <h4>Non-Verbal Communication</h4>
+                <p>Academic presentation featuring creative cork board aesthetics with engaging visual elements and clear information hierarchy.</p>
+            </div>
+            
+            <div class="presentation-card">
+                <img src="Non Verbal Communication (2).png" alt="Audio Visual Communication Presentation">
+                <h4>Audio Visual Communication</h4>
+                <p>Creative slide design showcasing vibrant colors and dynamic backgrounds while maintaining educational content clarity.</p>
+            </div>
+        </div>
+
+        <div class="project-section" style="margin-top: 2rem;">
+            <div class="project-details">
+                <div class="project-category">Academic Design</div>
+                <h3 class="project-title">Communication Studies Presentations</h3>
+                <p class="project-description">A series of academic presentation slides created for college coursework, demonstrating my ability to make complex educational content visually engaging and accessible. These designs showcase different aesthetic approaches while maintaining clear information architecture and professional academic standards. The use of mixed-media elements, creative layouts, and thoughtful typography helps transform traditional academic content into visually compelling presentations. View the <a href="https://www.canva.com/design/DAGXHUEHinw/n9ihwmT7AMd3IE85qoD3QA/edit?utm_content=DAGXHUEHinw&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton">full animated slide</a> here.</p>
+                
+                <div class="project-specs">
+                    <div class="spec-title">Project Details</div>
+                    <ul class="spec-list">
+                        <li>Context: College academic presentations</li>
+                        <li>Subject: Communication Studies</li>
+                        <li>Design Approach: Mixed-media, creative layouts</li>
+                        <li>Visual Elements: Cork board aesthetics, geometric patterns</li>
+                        <li>Typography: Clear hierarchy for readability</li>
+                        <li>Goal: Make academic content engaging and accessible</li>
+                    </ul>
+                </div>
+
+                <div class="tags-section">
+                    <div class="tags-title">Design Skills Demonstrated</div>
+                    <div class="tags">
+                        <span class="tag">Presentation Design</span>
+                        <span class="tag">Academic Design</span>
+                        <span class="tag">Visual Hierarchy</span>
+                        <span class="tag">Mixed Media</span>
+                        <span class="tag">Educational Content</span>
+                        <span class="tag">Typography</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-footer">
+            Design Portfolio 2025
+            <span class="page-number">Page 4</span>
+        </div>
+    </div>
+</body>
+</html>
